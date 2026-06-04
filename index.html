@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Produk - DummyJSON SPA</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-50 font-sans min-h-screen antialiased">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600 text-white p-2 rounded-lg shadow-md shadow-blue-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-800 tracking-tight">StockMaster</h1>
+                    <p class="text-xs text-slate-500 font-medium">Single Page Application (SPA) v1.0</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full text-xs font-semibold text-amber-700">
+                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                DummyJSON Simulation Mode
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <div id="error-alert" class="hidden transform transition-all duration-300 translate-y-0 bg-red-50 border-l-4 border-red-500 text-red-800 p-4 rounded-r-lg shadow-sm mb-6" role="alert">
+            <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-red-500">
+                    <path fill-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003zM12 8.25a.75.75 0 01.75.75v3.75a.75.75 0 01-1.5 0V9a.75.75 0 01.75-.75zm0 8.25a.75.75 0 100-1.5.75.75 0 000 1.5z" clip-rule="evenodd" />
+                </svg>
+                <strong class="font-semibold text-sm">System Alert: </strong>
+                <span id="error-message" class="text-sm font-medium">Sesuatu yang salah terjadi.</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden h-fit">
+                <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
+                    <h2 id="form-title" class="text-sm font-bold uppercase tracking-wider text-slate-600">Tambah Produk Baru</h2>
+                </div>
+                
+                <form id="product-form" class="p-6 space-y-5">
+                    <input type="hidden" id="product-id">
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nama Produk</label>
+                        <input type="text" id="product-title" required placeholder="Contoh: Sepatu Running" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all text-sm text-slate-800 placeholder-slate-400">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Harga ($)</label>
+                        <input type="number" id="product-price" step="any" required placeholder="0.00" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all text-sm text-slate-800 placeholder-slate-400">
+                    </div>
+                    
+                    <div class="pt-2 space-y-2">
+                        <button type="submit" id="btn-submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-2.5 px-4 rounded-lg transition-all duration-150 shadow-md shadow-blue-100 flex justify-center items-center gap-2 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                            </svg>
+                            <span>Simpan Produk</span>
+                        </button>
+                        
+                        <button type="button" id="btn-cancel" class="hidden w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-sm py-2.5 px-4 rounded-lg transition-all duration-150 flex justify-center items-center gap-2 cursor-pointer">
+                            Batal Edit
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="lg:col-span-2 bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-600">Daftar Produk Terdaftar</h2>
+                    <span class="text-xs font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">Live DOM</span>
+                </div>
+                
+                <div id="loading" class="flex flex-col items-center justify-center py-12 gap-3 text-slate-400">
+                    <div class="w-8 h-8 border-4 border-blue-600/20 border-t-blue-600 rounded-full animate-spin"></div>
+                    <p class="text-xs font-medium tracking-wide">Menghubungi API DummyJSON...</p>
+                </div>
+                
+                <div id="product-list" class="divide-y divide-slate-100">
+                    </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'https://dummyjson.com/products';
+        
+        const productForm = document.getElementById('product-form');
+        const productIdInput = document.getElementById('product-id');
+        const productTitleInput = document.getElementById('product-title');
+        const productPriceInput = document.getElementById('product-price');
+        const formTitle = document.getElementById('form-title');
+        const btnSubmit = document.getElementById('btn-submit');
+        const btnCancel = document.getElementById('btn-cancel');
+        const productList = document.getElementById('product-list');
+        const loadingText = document.getElementById('loading');
+        const errorAlert = document.getElementById('error-alert');
+        const errorMessage = document.getElementById('error-message');
+
+        let localProducts = [];
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorAlert.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => errorAlert.classList.add('hidden'), 5000); 
+        }
+
+        async function fetchProducts() {
+            try {
+                const response = await fetch(`${API_URL}?limit=5`); 
+                if (!response.ok) throw new Error('Gagal mengambil data dari server!');
+                
+                const data = await response.json();
+                localProducts = data.products;
+                renderProducts();
+            } catch (error) {
+                showError(error.message);
+            } finally {
+                loadingText.classList.add('hidden');
+            }
+        }
+
+        function renderProducts() {
+            productList.innerHTML = '';
+            if (localProducts.length === 0) {
+                productList.innerHTML = `
+                    <div class="text-center py-12 text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 mx-auto mb-2 opacity-60">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5m16.5 0a2.25 2.25 0 00-2.25-2.25h-10.5a2.25 2.25 0 00-2.25 2.25m16.5 0V6a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6v1.5m15 0V5.25m-15 0V6" />
+                        </svg>
+                        <p class="text-sm font-medium">Gudang kosong. Tidak ada produk tersedia.</p>
+                    </div>`;
+                return;
+            }
+
+            localProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = `flex justify-between items-center px-6 py-4 hover:bg-slate-50/80 transition-all group`;
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center font-bold text-slate-500 border border-slate-200 text-xs">
+                            $
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800 text-sm group-hover:text-blue-600 transition-colors">${product.title}</h4>
+                            <p class="text-sm font-bold text-emerald-600 mt-0.5">$${Number(product.price).toFixed(2)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="editMode('${product.id}')" class="bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white text-xs font-bold px-3 py-1.5 rounded-md border border-amber-200 hover:border-amber-500 transition-all cursor-pointer shadow-xs flex items-center gap-1">
+                            Edit
+                        </button>
+                        <button onclick="deleteProduct('${product.id}')" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold px-3 py-1.5 rounded-md border border-red-100 hover:border-red-600 transition-all cursor-pointer shadow-xs flex items-center gap-1">
+                            Hapus
+                        </button>
+                    </div>
+                `;
+                productList.appendChild(card);
+            });
+        }
+
+        productForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const id = productIdInput.value;
+            const title = productTitleInput.value;
+            const price = Number(productPriceInput.value);
+            const productData = { title, price };
+
+            try {
+                if (id) {
+                    const targetId = id.startsWith('lokal_') ? '1' : id;
+
+                    const response = await fetch(`${API_URL}/${targetId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(productData)
+                    });
+
+                    if (!response.ok) throw new Error('Gagal memperbarui produk di server DummyJSON!');
+                    const updatedProduct = await response.json();
+
+                    const index = localProducts.findIndex(p => p.id.toString() === id.toString());
+                    if (index !== -1) {
+                        localProducts[index] = { ...updatedProduct, id: id };
+                        renderProducts();
+                    }
+                    resetForm();
+                } else {
+                    const response = await fetch(`${API_URL}/add`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(productData)
+                    });
+
+                    if (!response.ok) throw new Error('Gagal menambah produk baru ke server DummyJSON!');
+                    const newProduct = await response.json();
+
+                    newProduct.id = 'lokal_' + Date.now();
+
+                    localProducts.unshift(newProduct);
+                    renderProducts();
+                    resetForm();
+                }
+            } catch (error) {
+                showError(error.message); 
+            }
+        });
+
+        function editMode(id) {
+            const product = localProducts.find(p => p.id.toString() === id.toString());
+            if (!product) return;
+
+            productIdInput.value = product.id;
+            productTitleInput.value = product.title;
+            productPriceInput.value = product.price;
+
+            formTitle.textContent = "Ubah Informasi Produk";
+            btnSubmit.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+                <span>Perbarui Produk</span>`;
+            btnSubmit.className = btnSubmit.className.replace('bg-blue-600 hover:bg-blue-700 shadow-blue-100', 'bg-amber-600 hover:bg-amber-700 shadow-amber-100');
+            btnCancel.classList.remove('hidden');
+        }
+
+        function resetForm() {
+            productForm.reset();
+            productIdInput.value = '';
+            formTitle.textContent = "Tambah Produk Baru";
+            btnSubmit.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                <span>Simpan Produk</span>`;
+            btnSubmit.className = btnSubmit.className.replace('bg-amber-600 hover:bg-amber-700 shadow-amber-100', 'bg-blue-600 hover:bg-blue-700 shadow-blue-100');
+            btnCancel.classList.add('hidden');
+        }
+
+        btnCancel.addEventListener('click', resetForm);
+
+        async function deleteProduct(id) {
+            if (!confirm('Apakah Anda yakin ingin menghapus produk ini?')) return;
+
+            try {
+                const targetId = id.toString().startsWith('lokal_') ? '1' : id;
+
+                const response = await fetch(`${API_URL}/${targetId}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) throw new Error('Gagal merespon atau URL salah!');
+                const data = await response.json();
+
+                if (data.isDeleted === true || response.status === 200) {
+                    localProducts = localProducts.filter(p => p.id.toString() !== id.toString());
+                    renderProducts();
+                }
+            } catch (error) {
+                showError(error.message); 
+            }
+        }
+
+        fetchProducts();
+    </script>
+</body>
+</html>
